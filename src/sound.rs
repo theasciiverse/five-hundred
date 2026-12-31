@@ -1,7 +1,7 @@
 //! Quiet sounds of cards and a few notes, made here as they are needed and
 //! played on a thread of their own. Without a sound device the game is silent.
 
-use std::sync::mpsc::{Receiver, Sender, TryRecvError, channel};
+use std::sync::mpsc::{Receiver, Sender, channel};
 use std::thread::JoinHandle;
 use std::time::{Duration, Instant};
 
@@ -100,6 +100,7 @@ impl Mixer {
         sum.clamp(-0.9, 0.9)
     }
 
+    #[cfg(target_os = "linux")]
     fn silent(&self) -> bool {
         self.voices.is_empty()
     }
@@ -177,7 +178,9 @@ impl Drop for Sound {
 }
 
 /// Starts what was asked for; false when the game has ended.
+#[cfg(target_os = "linux")]
 fn listen(receiver: &Receiver<Noise>, mixer: &mut Mixer) -> bool {
+    use std::sync::mpsc::TryRecvError;
     loop {
         match receiver.try_recv() {
             Ok(noise) => mixer.start(noise),

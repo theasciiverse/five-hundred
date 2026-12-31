@@ -2,7 +2,7 @@
 
 The card game 500 (Australian four-handed game) for the Asciiverse catalog, id
 `five-hundred`, kind `game`, genre `card`. Our own game, Rust + Ratatui, MIT.
-First version 0.1.0, 2026-12-31. Local only: no remote yet.
+First version 0.1.0, 2026-12-31. Public at github.com/theasciiverse/five-hundred.
 
 - Files: `rules.rs` (all rules, `Match` holds the hidden hands), `ai.rs`
   (computer players and hints), `app.rs` (turns, time, keys), `screen.rs` and
@@ -23,11 +23,14 @@ First version 0.1.0, 2026-12-31. Local only: no remote yet.
 - Scripted runs need `--no-sound` and a scratch `XDG_STATE_HOME`; `tools/shots.py`
   does both.
 
+- Release: news in `asciiverse/news/<tag>.md`, push tag `vX.Y.Z`, then the smoke
+  workflow with `-f tag=...`. `asciiverse/start-check.py` runs on every system.
+- Preview: `asciiverse/record-preview.sh target/release/five-hundred`.
+
 ## Open
 
-- Nobody has played it yet. Pace and the strength of the computer players are
-  first guesses.
-- macOS and Windows: never built; sound there goes through cpal.
-- No preview cast, no release workflow, no licenses file for the dependencies.
+- David played it on 2026-12-31 and said it can go up. Pace and the strength of
+  the computer players are first guesses.
+- macOS and Windows: sound goes through cpal, heard by nobody yet.
 - Computer players do not talk through their bids (no conventions), and do not
   play to the score of the game.
